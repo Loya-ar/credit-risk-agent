@@ -2,13 +2,21 @@
 
 [![tests](https://github.com/Loya-ar/credit-risk-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/Loya-ar/credit-risk-agent/actions/workflows/tests.yml)
 
-A mortgage default model built on Freddie Mac loan-level data, with a 24-month default label, a time-based holdout, and calibrated probabilities. A LangGraph agent answers portfolio questions through validated SQL and model-scoring tools. On a 54-case evaluation set with hand-checked answers it passed 54/54 in a live run; an earlier run of the score and explain cases passed 9/10, so results vary between runs (see [Agent results](#agent-results)).
+A mortgage default model on Freddie Mac loan-level data (246,040 loans), plus a LangGraph agent that answers portfolio questions through validated SQL and model-scoring tools.
 
 **Live demo: [credit-risk-agent-loya.streamlit.app](https://credit-risk-agent-loya.streamlit.app)** (agent chat on aggregate tables only, loan scoring with SHAP drivers, data explorer; 10 agent questions per session on a free-tier key).
 
+| At a glance | |
+|---|---|
+| **Model** | Calibrated LightGBM, **0.8117 ROC-AUC** on a held-out 2016 vintage vs 0.8008 for logistic regression (paired bootstrap 95% CI for the gap: [0.0011, 0.0213]) |
+| **Ranking** | Top score decile: **4.69× lift**, holding 46.9% of all test defaults |
+| **Agent** | **54/54** hand-checked eval cases in a live run; results vary between runs (an earlier run passed 9/10 score and explain cases, see [Agent results](#agent-results)) |
+| **Engineering** | 24-month default label in SQL, leakage tests, time-based split, MLflow tracking, CI replay gate for the agent |
+| **Stack** | Python, DuckDB, LightGBM, scikit-learn, MLflow, LangGraph, Gemini, Streamlit, pytest, GitHub Actions |
+
 > **Portfolio project on public data.** Not used for real credit decisions, and not work done at a job.
 
-## Status
+## Build status
 
 | Part | State |
 |---|---|
